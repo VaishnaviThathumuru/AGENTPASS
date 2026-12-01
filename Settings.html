@@ -1,0 +1,98 @@
+% extends "base.html" %}
+{% block title %}{{ code }} — AGENTPASS{% endblock %}
+{% block content %}
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;gap:20px;">
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:7rem;font-weight:800;line-height:1;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+        {{ code }}
+    </div>
+    <h2 style="font-size:1.8rem;">{{ title }}</h2>
+    <p style="color:var(--text-secondary);max-width:480px;">{{ message }}</p>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+        <a href="{{ url_for('index') }}" class="btn btn-glass">
+            <i data-lucide="home"></i> Return Home
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
+</div>
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight:600;">Notification Sounds</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Play audio cues for critical security events.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="notify_sound" {% if settings.get('notify_sound','1') == '1' %}checked{% endif %}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight:600;">Daily Security Digest</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Summarize blocked operations and policy changes each day.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="notify_digest" {% if settings.get('notify_digest','0') == '1' %}checked{% endif %}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <!-- Voice Settings -->
+    <div class="glass-card panel">
+        <div class="panel-header">
+            <h3><i data-lucide="mic" style="color:var(--neon-purple);"></i> Voice Interface Settings</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight:600;">Enable Voice Recognition</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Activate brows
+                        Recognition API on the Voice Control page.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="voice_enabled" {% if settings.get('voice_enabled','1') == '1' %}checked{% endif %}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight:600;">Text-to-Speech Feedback</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Read command execution results aloud using the browser TTS engine.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="voice_tts" {% if settings.get('voice_tts','1') == '1' %}checked{% endif %}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight:600;">Auto-Execute Recognized Commands</div>
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">Immediately apply final speech results without a manual confirm step.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="voice_auto_execute" {% if settings.get('voice_auto_execute','1') == '1' %}checked{% endif %}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="form-group" style="margin-top:4px;">
+                <label for="voice_language">Recognition Language</label>
+                <select id="voice_language" name="voice_language" class="cyber-select">
+                    <option value="en-US" {% if settings.get('voice_language','en-US') == 'en-US' %}selected{% endif %}>English (US) — en-US</option>
+                    <option value="en-IN" {% if settings.get('voice_language') == 'en-IN' %}selected{% endif %}>English (India) — en-IN</option>
+                    <option value="en-GB" {% if settings.get('voice_language') == 'en-GB' %}selected{% endif %}>English (UK) — en-GB</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="margin-top:24px;display:flex;justify-content:flex-end;gap:12px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">Cancel</a>
+    <button type="submit" class="btn btn-primary btn-lg">
+        <i data-lucide="save"></i> Save All Settings to SQLite
+    </button>
+</div>
+</form>
+{% endblock %}
